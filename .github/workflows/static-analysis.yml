@@ -1,0 +1,46 @@
+name: Static Analysis
+
+on:
+  push:
+    branches: [main, master, 'feature/**', 'fix/**', 'refactor/**', 'infra/**']
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cppcheck:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cppcheck clang-format clang-tidy ninja-build yamllint \
+            zlib1g-dev libpng-dev libjpeg-turbo8-dev
+
+      - name: YAML lint
+        run: |
+          if [ -d templates ]; then
+            yamllint .github .yamllint.yml templates
+          else
+            yamllint .github .yamllint.yml
+          fi
+
+      - name: Format check
+        # Invoked via bash: scripts/ files are committed without the
+        # executable bit in this repository (mode 100644).
+        run: bash scripts/static_analysis.sh format-check --require-tools
+
+      - name: Configure clang-tidy database
+        run: cmake --preset ninja-debug
+
+      - name: Clang-tidy
+        run: bash scripts/static_analysis.sh tidy --require-tools
+
+      - name: Cppcheck
+        run: bash scripts/static_analysis.sh cppcheck --require-tools

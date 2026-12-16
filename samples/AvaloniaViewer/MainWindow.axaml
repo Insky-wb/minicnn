@@ -1,0 +1,252 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CnnViewer.MainWindow"
+        Title="CNN 手写数字识别"
+        Width="1000" Height="880"
+        MinWidth="860" MinHeight="760"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F4F6"
+        FontFamily="Microsoft YaHei UI, Noto Sans CJK SC, Noto Sans, DejaVu Sans">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 标题 -->
+        <TextBlock Grid.Row="0" Text="CNN 手写数字识别" FontSize="24" FontWeight="SemiBold"
+                   Foreground="#111827" Margin="0,0,0,14"/>
+
+        <!-- 图片选择与预览 -->
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="16"
+                BorderBrush="#E5E7EB" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="300"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                    <TextBlock Text="图片文件" FontWeight="SemiBold" Foreground="#374151" Margin="0,0,0,6"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="txtImagePath" Grid.Column="0" Height="34"
+                                 VerticalContentAlignment="Center" IsReadOnly="True"
+                                 Foreground="#111827" Background="#F9FAFB" BorderBrush="#D1D5DB"
+                                 ToolTip.Tip="当前选择的图片，也可直接把图片拖入窗口"/>
+                        <Button x:Name="btnBrowseImage" Grid.Column="1" Content="选择图片..."
+                                Width="96" Height="34" Margin="8,0,0,0"
+                                ToolTip.Tip="选择一张图片（PNG、JPEG、BMP 或 PGM）"
+                                Click="BrowseImage_Click"/>
+                        <Button x:Name="btnBrowseBatch" Grid.Column="2" Content="批量选择..."
+                                Width="96" Height="34" Margin="8,0,0,0"
+                                ToolTip.Tip="一次选择多张图片并显示待识别列表"
+                                Click="BrowseBatch_Click"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <CheckBox x:Name="chkInvert" Content="强制反色" Foreground="#374151"
+                                  ToolTip.Tip="通常无需勾选：程序会自动判断白底或黑底。仅在需要强制反转灰度时勾选。"/>
+                    </StackPanel>
+                    <StackPanel x:Name="queuePanel" Margin="0,12,0,0" IsVisible="False">
+                        <TextBlock Text="待识别图片" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="#374151" Margin="0,0,0,4"/>
+                        <ListBox x:Name="queueList" Height="84"
+                                 SelectionChanged="QueueList_SelectionChanged"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Border Grid.Column="1" Height="150" Background="#F9FAFB"
+                        BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="6"
+                        ToolTip.Tip="预览所选图片：PNG、JPEG、BMP 可预览，PGM 仅支持识别">
+                    <Grid>
+                        <TextBlock x:Name="txtPreviewHint" Text="预览"
+                                   Foreground="#9CA3AF" HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                        <Image x:Name="imgPreview" Margin="8" Stretch="Uniform"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- 操作按钮 -->
+        <StackPanel Grid.Row="2" Margin="0,14,0,0">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="btnRun" Content="开始识别" Width="120" Height="38"
+                        FontSize="15" FontWeight="SemiBold" Background="#2563EB"
+                        Foreground="White" BorderThickness="0" CornerRadius="6"
+                        ToolTip.Tip="识别当前图片；批量模式下依次识别列表中的全部图片"
+                        Click="Run_Click"/>
+                <Button x:Name="btnCancel" Content="取消" Width="80" Height="38"
+                        Margin="10,0,0,0" CornerRadius="6" IsEnabled="False"
+                        ToolTip.Tip="终止正在运行的识别任务"
+                        Click="Cancel_Click"/>
+                <Button x:Name="btnClearLog" Content="清空日志" Width="96" Height="38"
+                        Margin="10,0,0,0" CornerRadius="6"
+                        ToolTip.Tip="清空运行日志并重置结果面板"
+                        Click="ClearLog_Click"/>
+                <Button x:Name="btnAdvanced" Content="高级设置" Width="96" Height="38"
+                        Margin="10,0,0,0" CornerRadius="6"
+                        ToolTip.Tip="指定 cnn 程序和模型文件的路径"
+                        Click="Advanced_Click"/>
+            </StackPanel>
+            <!-- 固定高度占位，避免运行进度条显示/隐藏时下方内容跳动。 -->
+            <Border Height="18" Margin="0,8,0,0">
+                <ProgressBar x:Name="progress" IsIndeterminate="True" IsVisible="False"
+                             Height="4" VerticalAlignment="Center" Foreground="#2563EB"/>
+            </Border>
+        </StackPanel>
+
+        <!-- 识别结果 -->
+        <Border Grid.Row="3" Background="White" CornerRadius="8" BorderBrush="#E5E7EB"
+                BorderThickness="1" Padding="16" Margin="0,14,0,0">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <TextBlock Text="识别结果" FontWeight="SemiBold" Foreground="#374151"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtResultFile" FontSize="12" Foreground="#9CA3AF"
+                                   VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    </StackPanel>
+                    <Border Grid.Column="1" x:Name="resultBadge" IsVisible="False"
+                            Background="#FFFBEB" BorderBrush="#F59E0B" BorderThickness="1"
+                            CornerRadius="10" Padding="8,2" Margin="0,0,10,0"
+                            VerticalAlignment="Center">
+                        <TextBlock x:Name="txtResultBadge" Foreground="#B45309"
+                                   FontSize="11" FontWeight="SemiBold"/>
+                    </Border>
+                    <Button Grid.Column="2" x:Name="btnCopyResult" Content="复制结果"
+                            Height="26" Padding="10,0" FontSize="12" CornerRadius="4"
+                            ToolTip.Tip="复制识别结果和概率信息到剪贴板"
+                            Click="CopyResult_Click"/>
+                </Grid>
+                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                    <TextBlock Text="低置信度阈值" VerticalAlignment="Center" FontSize="12"
+                               Foreground="#374151"
+                               ToolTip.Tip="概率低于该值时，数字会标黄提示并计入低置信度筛选。"/>
+                    <ComboBox x:Name="cmbThreshold" Width="80" Margin="8,0,16,0"
+                              ToolTip.Tip="选择低置信度阈值"
+                              SelectionChanged="Threshold_SelectionChanged">
+                        <ComboBoxItem Content="50%"/>
+                        <ComboBoxItem Content="60%"/>
+                        <ComboBoxItem Content="70%"/>
+                        <ComboBoxItem Content="80%"/>
+                        <ComboBoxItem Content="90%"/>
+                        <ComboBoxItem Content="95%"/>
+                    </ComboBox>
+                    <CheckBox x:Name="chkLowOnly" Content="仅显示低置信度" Foreground="#374151"
+                              ToolTip.Tip="只显示置信度低于当前阈值的数字卡片"
+                              Click="LowOnly_Click"/>
+                </StackPanel>
+                <ScrollViewer x:Name="resultScroll" Margin="0,10,0,0"
+                              MaxHeight="220"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock x:Name="txtResult" Text="尚未运行" FontSize="22"
+                                   FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,0"/>
+                        <TextBlock x:Name="txtResultDetail" Text="" IsVisible="False"
+                                   FontSize="13" Foreground="#6B7280" Margin="0,4,0,0"
+                                   TextWrapping="Wrap"/>
+                        <WrapPanel x:Name="resultPanel" Orientation="Horizontal"
+                                   Margin="0,10,0,0" IsVisible="False"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </StackPanel>
+        </Border>
+
+        <!-- 运行日志 -->
+        <Grid Grid.Row="4" Margin="0,14,0,0" MinHeight="150">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Margin="0,0,0,6">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="运行日志" FontWeight="SemiBold" Foreground="#374151"/>
+                <Button Grid.Column="1" x:Name="btnCopyLog" Content="复制日志"
+                        Height="26" Padding="10,0" FontSize="12" CornerRadius="4"
+                        ToolTip.Tip="复制完整的运行日志到剪贴板"
+                        Click="CopyLog_Click"/>
+            </Grid>
+            <Border Grid.Row="1" Background="#111827" CornerRadius="8" Padding="10">
+                <ScrollViewer x:Name="logScroll" Background="Transparent"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto">
+                    <TextBlock x:Name="txtLog" Foreground="#D1FAE5"
+                               FontFamily="Consolas, DejaVu Sans Mono, Liberation Mono"
+                               FontSize="12" TextWrapping="NoWrap"/>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- 高级设置浮层：覆盖在页面之上，不改变主布局 -->
+        <Grid x:Name="settingsOverlay" Grid.RowSpan="5" IsVisible="False"
+              Background="#66000000" Panel.ZIndex="10">
+            <Border Width="560" HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="White" CornerRadius="10" Padding="22"
+                    BorderBrush="#E5E7EB" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="程序与模型路径" FontSize="18" FontWeight="SemiBold"
+                               Foreground="#111827" Margin="0,0,0,14"/>
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="程序路径" Width="72"
+                                   VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBox x:Name="txtExePath" Grid.Column="1" Height="32"
+                                 VerticalContentAlignment="Center" Foreground="#111827"
+                                 ToolTip.Tip="cnn 可执行文件路径"/>
+                        <Button x:Name="btnBrowseExe" Grid.Column="2" Content="浏览..."
+                                Width="72" Height="32" Margin="8,0,0,0"
+                                ToolTip.Tip="选择 cnn 可执行文件"
+                                Click="BrowseExe_Click"/>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="模型路径" Width="72"
+                                   VerticalAlignment="Center" Foreground="#374151"/>
+                        <TextBox x:Name="txtModelPath" Grid.Column="1" Height="32"
+                                 VerticalContentAlignment="Center" Foreground="#111827"
+                                 ToolTip.Tip="模型文件（.bin）路径"/>
+                        <Button x:Name="btnBrowseModel" Grid.Column="2" Content="浏览..."
+                                Width="72" Height="32" Margin="8,0,0,0"
+                                ToolTip.Tip="选择模型文件"
+                                Click="BrowseModel_Click"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                        <Button x:Name="btnAutoPaths" Content="重新自动查找"
+                                Width="120" Height="34"
+                                ToolTip.Tip="根据程序目录和仓库构建目录重新查找可执行文件与模型"
+                                Click="ResetPaths_Click"/>
+                        <Button x:Name="btnCloseSettings" Content="关闭"
+                                Width="80" Height="34" Margin="10,0,0,0"
+                                ToolTip.Tip="关闭设置浮层"
+                                Click="CloseSettings_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

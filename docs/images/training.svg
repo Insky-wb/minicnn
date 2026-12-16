@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 286" width="920" height="286" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="15" fill="#18344a">
+  <title>前两张测试图的预测结果及每轮平均交叉熵</title>
+  <rect width="920" height="286" fill="#f4f8fb" rx="16"/>
+  <path d="M344 24V262" stroke="#cfdae4"/>
+  <g font-size="19" font-weight="bold">
+    <text x="28" y="39">测试样本与预测概率</text>
+    <text x="376" y="39">每轮平均交叉熵</text>
+  </g>
+  <g transform="translate(28 70)">
+    <rect x="0" y="0" width="15" height="15" fill="rgb(221,221,221)"/>
+    <rect x="16" y="0" width="15" height="15" fill="rgb(207,207,207)"/>
+    <rect x="32" y="0" width="15" height="15" fill="rgb(202,202,202)"/>
+    <rect x="48" y="0" width="15" height="15" fill="rgb(228,228,228)"/>
+    <rect x="64" y="0" width="15" height="15" fill="rgb(241,241,241)"/>
+    <rect x="80" y="0" width="15" height="15" fill="rgb(217,217,217)"/>
+    <rect x="96" y="0" width="15" height="15" fill="rgb(239,239,239)"/>
+    <rect x="112" y="0" width="15" height="15" fill="rgb(224,224,224)"/>
+    <rect x="0" y="16" width="15" height="15" fill="rgb(50,50,50)"/>
+    <rect x="16" y="16" width="15" height="15" fill="rgb(14,14,14)"/>
+    <rect x="32" y="16" width="15" height="15" fill="rgb(22,22,22)"/>
+    <rect x="48" y="16" width="15" height="15" fill="rgb(53,53,53)"/>
+    <rect x="64" y="16" width="15" height="15" fill="rgb(40,40,40)"/>
+    <rect x="80" y="16" width="15" height="15" fill="rgb(28,28,28)"/>
+    <rect x="96" y="16" width="15" height="15" fill="rgb(26,26,26)"/>
+    <rect x="112" y="16" width="15" height="15" fill="rgb(43,43,43)"/>
+    <rect x="0" y="32" width="15" height="15" fill="rgb(45,45,45)"/>
+    <rect x="16" y="32" width="15" height="15" fill="rgb(8,8,8)"/>
+    <rect x="32" y="32" width="15" height="15" fill="rgb(24,24,24)"/>
+    <rect x="48" y="32" width="15" height="15" fill="rgb(43,43,43)"/>
+    <rect x="64" y="32" width="15" height="15" fill="rgb(32,32,32)"/>
+    <rect x="80" y="32" width="15" height="15" fill="rgb(55,55,55)"/>
+    <rect x="96" y="32" width="15" height="15" fill="rgb(11,11,11)"/>
+    <rect x="112" y="32" width="15" height="15" fill="rgb(62,62,62)"/>
+    <rect x="0" y="48" width="15" height="15" fill="rgb(14,14,14)"/>
+    <rect x="16" y="48" width="15" height="15" fill="rgb(35,35,35)"/>
+    <rect x="32" y="48" width="15" height="15" fill="rgb(42,42,42)"/>
+    <rect x="48" y="48" width="15" height="15" fill="rgb(40,40,40)"/>
+    <rect x="64" y="48" width="15" height="15" fill="rgb(45,45,45)"/>
+    <rect x="80" y="48" width="15" height="15" fill="rgb(50,50,50)"/>
+    <rect x="96" y="48" width="15" height="15" fill="rgb(58,58,58)"/>
+    <rect x="112" y="48" width="15" height="15" fill="rgb(35,35,35)"/>
+    <rect x="0" y="64" width="15" height="15" fill="rgb(55,55,55)"/>
+    <rect x="16" y="64" width="15" height="15" fill="rgb(35,35,35)"/>
+    <rect x="32" y="64" width="15" height="15" fill="rgb(48,48,48)"/>
+    <rect x="48" y="64" width="15" height="15" fill="rgb(38,38,38)"/>
+    <rect x="64" y="64" width="15" height="15" fill="rgb(10,10,10)"/>
+    <rect x="80" y="64" width="15" height="15" fill="rgb(55,55,55)"/>
+    <rect x="96" y="64" width="15" height="15" fill="rgb(4,4,4)"/>
+    <rect x="112" y="64" width="15" height="15" fill="rgb(26,26,26)"/>
+    <rect x="0" y="80" width="15" height="15" fill="rgb(24,24,24)"/>
+    <rect x="16" y="80" width="15" height="15" fill="rgb(21,21,21)"/>
+    <rect x="32" y="80" width="15" height="15" fill="rgb(25,25,25)"/>
+    <rect x="48" y="80" width="15" height="15" fill="rgb(17,17,17)"/>
+    <rect x="64" y="80" width="15" height="15" fill="rgb(21,21,21)"/>
+    <rect x="80" y="80" width="15" height="15" fill="rgb(30,30,30)"/>
+    <rect x="96" y="80" width="15" height="15" fill="rgb(35,35,35)"/>
+    <rect x="112" y="80" width="15" height="15" fill="rgb(59,59,59)"/>
+    <rect x="0" y="96" width="15" height="15" fill="rgb(47,47,47)"/>
+    <rect x="16" y="96" width="15" height="15" fill="rgb(41,41,41)"/>
+    <rect x="32" y="96" width="15" height="15" fill="rgb(36,36,36)"/>
+    <rect x="48" y="96" width="15" height="15" fill="rgb(15,15,15)"/>
+    <rect x="64" y="96" width="15" height="15" fill="rgb(6,6,6)"/>
+    <rect x="80" y="96" width="15" height="15" fill="rgb(50,50,50)"/>
+    <rect x="96" y="96" width="15" height="15" fill="rgb(64,64,64)"/>
+    <rect x="112" y="96" width="15" height="15" fill="rgb(5,5,5)"/>
+    <rect x="0" y="112" width="15" height="15" fill="rgb(23,23,23)"/>
+    <rect x="16" y="112" width="15" height="15" fill="rgb(8,8,8)"/>
+    <rect x="32" y="112" width="15" height="15" fill="rgb(27,27,27)"/>
+    <rect x="48" y="112" width="15" height="15" fill="rgb(49,49,49)"/>
+    <rect x="64" y="112" width="15" height="15" fill="rgb(56,56,56)"/>
+    <rect x="80" y="112" width="15" height="15" fill="rgb(61,61,61)"/>
+    <rect x="96" y="112" width="15" height="15" fill="rgb(51,51,51)"/>
+    <rect x="112" y="112" width="15" height="15" fill="rgb(10,10,10)"/>
+    <text x="63" y="164" text-anchor="middle" font-size="17">横线  98.48%</text>
+  </g>
+  <g transform="translate(188 70)">
+    <rect x="0" y="0" width="15" height="15" fill="rgb(211,211,211)"/>
+    <rect x="16" y="0" width="15" height="15" fill="rgb(47,47,47)"/>
+    <rect x="32" y="0" width="15" height="15" fill="rgb(59,59,59)"/>
+    <rect x="48" y="0" width="15" height="15" fill="rgb(63,63,63)"/>
+    <rect x="64" y="0" width="15" height="15" fill="rgb(14,14,14)"/>
+    <rect x="80" y="0" width="15" height="15" fill="rgb(22,22,22)"/>
+    <rect x="96" y="0" width="15" height="15" fill="rgb(2,2,2)"/>
+    <rect x="112" y="0" width="15" height="15" fill="rgb(5,5,5)"/>
+    <rect x="0" y="16" width="15" height="15" fill="rgb(250,250,250)"/>
+    <rect x="16" y="16" width="15" height="15" fill="rgb(16,16,16)"/>
+    <rect x="32" y="16" width="15" height="15" fill="rgb(30,30,30)"/>
+    <rect x="48" y="16" width="15" height="15" fill="rgb(49,49,49)"/>
+    <rect x="64" y="16" width="15" height="15" fill="rgb(28,28,28)"/>
+    <rect x="80" y="16" width="15" height="15" fill="rgb(50,50,50)"/>
+    <rect x="96" y="16" width="15" height="15" fill="rgb(3,3,3)"/>
+    <rect x="112" y="16" width="15" height="15" fill="rgb(17,17,17)"/>
+    <rect x="0" y="32" width="15" height="15" fill="rgb(254,254,254)"/>
+    <rect x="16" y="32" width="15" height="15" fill="rgb(56,56,56)"/>
+    <rect x="32" y="32" width="15" height="15" fill="rgb(10,10,10)"/>
+    <rect x="48" y="32" width="15" height="15" fill="rgb(8,8,8)"/>
+    <rect x="64" y="32" width="15" height="15" fill="rgb(56,56,56)"/>
+    <rect x="80" y="32" width="15" height="15" fill="rgb(60,60,60)"/>
+    <rect x="96" y="32" width="15" height="15" fill="rgb(5,5,5)"/>
+    <rect x="112" y="32" width="15" height="15" fill="rgb(63,63,63)"/>
+    <rect x="0" y="48" width="15" height="15" fill="rgb(219,219,219)"/>
+    <rect x="16" y="48" width="15" height="15" fill="rgb(51,51,51)"/>
+    <rect x="32" y="48" width="15" height="15" fill="rgb(62,62,62)"/>
+    <rect x="48" y="48" width="15" height="15" fill="rgb(7,7,7)"/>
+    <rect x="64" y="48" width="15" height="15" fill="rgb(11,11,11)"/>
+    <rect x="80" y="48" width="15" height="15" fill="rgb(45,45,45)"/>
+    <rect x="96" y="48" width="15" height="15" fill="rgb(28,28,28)"/>
+    <rect x="112" y="48" width="15" height="15" fill="rgb(30,30,30)"/>
+    <rect x="0" y="64" width="15" height="15" fill="rgb(237,237,237)"/>
+    <rect x="16" y="64" width="15" height="15" fill="rgb(61,61,61)"/>
+    <rect x="32" y="64" width="15" height="15" fill="rgb(45,45,45)"/>
+    <rect x="48" y="64" width="15" height="15" fill="rgb(27,27,27)"/>
+    <rect x="64" y="64" width="15" height="15" fill="rgb(7,7,7)"/>
+    <rect x="80" y="64" width="15" height="15" fill="rgb(43,43,43)"/>
+    <rect x="96" y="64" width="15" height="15" fill="rgb(46,46,46)"/>
+    <rect x="112" y="64" width="15" height="15" fill="rgb(22,22,22)"/>
+    <rect x="0" y="80" width="15" height="15" fill="rgb(239,239,239)"/>
+    <rect x="16" y="80" width="15" height="15" fill="rgb(45,45,45)"/>
+    <rect x="32" y="80" width="15" height="15" fill="rgb(51,51,51)"/>
+    <rect x="48" y="80" width="15" height="15" fill="rgb(26,26,26)"/>
+    <rect x="64" y="80" width="15" height="15" fill="rgb(38,38,38)"/>
+    <rect x="80" y="80" width="15" height="15" fill="rgb(43,43,43)"/>
+    <rect x="96" y="80" width="15" height="15" fill="rgb(42,42,42)"/>
+    <rect x="112" y="80" width="15" height="15" fill="rgb(50,50,50)"/>
+    <rect x="0" y="96" width="15" height="15" fill="rgb(216,216,216)"/>
+    <rect x="16" y="96" width="15" height="15" fill="rgb(45,45,45)"/>
+    <rect x="32" y="96" width="15" height="15" fill="rgb(55,55,55)"/>
+    <rect x="48" y="96" width="15" height="15" fill="rgb(46,46,46)"/>
+    <rect x="64" y="96" width="15" height="15" fill="rgb(1,1,1)"/>
+    <rect x="80" y="96" width="15" height="15" fill="rgb(24,24,24)"/>
+    <rect x="96" y="96" width="15" height="15" fill="rgb(62,62,62)"/>
+    <rect x="112" y="96" width="15" height="15" fill="rgb(15,15,15)"/>
+    <rect x="0" y="112" width="15" height="15" fill="rgb(237,237,237)"/>
+    <rect x="16" y="112" width="15" height="15" fill="rgb(50,50,50)"/>
+    <rect x="32" y="112" width="15" height="15" fill="rgb(8,8,8)"/>
+    <rect x="48" y="112" width="15" height="15" fill="rgb(37,37,37)"/>
+    <rect x="64" y="112" width="15" height="15" fill="rgb(58,58,58)"/>
+    <rect x="80" y="112" width="15" height="15" fill="rgb(61,61,61)"/>
+    <rect x="96" y="112" width="15" height="15" fill="rgb(50,50,50)"/>
+    <rect x="112" y="112" width="15" height="15" fill="rgb(35,35,35)"/>
+    <text x="63" y="164" text-anchor="middle" font-size="17">竖线  98.45%</text>
+  </g>
+  <path d="M420 226h450" stroke="#d2dee6"/><text x="403" y="231" text-anchor="end">0.0</text>
+  <path d="M420 186h450" stroke="#d2dee6"/><text x="403" y="191" text-anchor="end">0.2</text>
+  <path d="M420 146h450" stroke="#d2dee6"/><text x="403" y="151" text-anchor="end">0.4</text>
+  <path d="M420 106h450" stroke="#d2dee6"/><text x="403" y="111" text-anchor="end">0.6</text>
+  <path d="M420 66h450" stroke="#d2dee6"/><text x="403" y="71" text-anchor="end">0.8</text>
+  <polyline points="420,71.943 470,109.7228 520,161.1982 570,197.5784 620,212.5532 670,217.5156 720,220.928 770,222.0138 820,223.0132 870,223.5086" fill="none" stroke="#00776e" stroke-width="3.5"/>
+  <circle cx="420" cy="71.943" r="5" fill="#00776e"><title>第 1 轮，0.770285</title></circle><text x="420" y="252" text-anchor="middle">1</text>
+  <circle cx="470" cy="109.7228" r="5" fill="#00776e"><title>第 2 轮，0.581386</title></circle><text x="470" y="252" text-anchor="middle">2</text>
+  <circle cx="520" cy="161.1982" r="5" fill="#00776e"><title>第 3 轮，0.324009</title></circle><text x="520" y="252" text-anchor="middle">3</text>
+  <circle cx="570" cy="197.5784" r="5" fill="#00776e"><title>第 4 轮，0.142108</title></circle><text x="570" y="252" text-anchor="middle">4</text>
+  <circle cx="620" cy="212.5532" r="5" fill="#00776e"><title>第 5 轮，0.067234</title></circle><text x="620" y="252" text-anchor="middle">5</text>
+  <circle cx="670" cy="217.5156" r="5" fill="#00776e"><title>第 6 轮，0.042422</title></circle><text x="670" y="252" text-anchor="middle">6</text>
+  <circle cx="720" cy="220.928" r="5" fill="#00776e"><title>第 7 轮，0.025360</title></circle><text x="720" y="252" text-anchor="middle">7</text>
+  <circle cx="770" cy="222.0138" r="5" fill="#00776e"><title>第 8 轮，0.019931</title></circle><text x="770" y="252" text-anchor="middle">8</text>
+  <circle cx="820" cy="223.0132" r="5" fill="#00776e"><title>第 9 轮，0.014934</title></circle><text x="820" y="252" text-anchor="middle">9</text>
+  <circle cx="870" cy="223.5086" r="5" fill="#00776e"><title>第 10 轮，0.012457</title></circle><text x="870" y="252" text-anchor="middle">10</text>
+  <g fill="#00695e" font-weight="bold"><text x="438" y="85">0.7703</text><text x="875" y="204" text-anchor="end">0.0125</text></g>
+</svg>

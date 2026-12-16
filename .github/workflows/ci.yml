@@ -1,0 +1,177 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, 'feature/**', 'fix/**', 'refactor/**', 'infra/**']
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        preset: [ninja-debug, ninja-release]
+        include:
+          - os: ubuntu-latest
+            preset: ninja-debug
+            compiler: clang
+          - os: ubuntu-latest
+            preset: ninja-shared
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ninja
+        uses: seanmiddleditch/gha-setup-ninja@v6
+
+      - name: Set up MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Set up Clang
+        if: matrix.compiler == 'clang'
+        run: |
+          echo "CC=clang" >> "$GITHUB_ENV"
+          echo "CXX=clang++" >> "$GITHUB_ENV"
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }} --output-on-failure
+
+  sanitize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ninja
+        uses: seanmiddleditch/gha-setup-ninja@v6
+
+      - name: Configure
+        run: cmake --preset ninja-asan
+
+      - name: Build
+        run: cmake --build --preset ninja-asan
+
+      - name: Test
+        run: ctest --preset ninja-asan --output-on-failure
+
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ninja
+        uses: seanmiddleditch/gha-setup-ninja@v6
+
+      - name: Configure
+        run: cmake --preset ninja-coverage
+
+      - name: Build
+        run: cmake --build --preset ninja-coverage
+
+      - name: Test
+        run: ctest --preset ninja-coverage --output-on-failure
+
+  package-smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            library: static
+            preset: ninja-release
+            config: Release
+          - os: ubuntu-latest
+            library: shared
+            preset: ninja-shared
+            config: Debug
+          - os: macos-latest
+            library: static
+            preset: ninja-release
+            config: Release
+          - os: windows-latest
+            library: static
+            preset: ninja-release
+            config: Release
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ninja
+        uses: seanmiddleditch/gha-setup-ninja@v6
+
+      - name: Set up MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure package build
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build package
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      - name: Install package
+        run: cmake --install build/${{ matrix.preset }} --config ${{ matrix.config }} --prefix install
+
+      - name: Configure package smoke project
+        run: >
+          cmake
+          -G Ninja
+          -S tests/package_smoke
+          -B build/package-smoke-${{ matrix.library }}
+          -DCMAKE_BUILD_TYPE=${{ matrix.config }}
+          -DCMAKE_PREFIX_PATH=${{ github.workspace }}/install
+
+      - name: Build package smoke project
+        run: cmake --build build/package-smoke-${{ matrix.library }} --config ${{ matrix.config }}
+
+      - name: Test package smoke project
+        run: >
+          ctest
+          --test-dir build/package-smoke-${{ matrix.library }}
+          -C ${{ matrix.config }}
+          --output-on-failure
+
+  subproject-smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ninja
+        uses: seanmiddleditch/gha-setup-ninja@v6
+
+      - name: Set up MSVC
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure subproject smoke
+        run: >
+          cmake
+          -G Ninja
+          -S tests/subproject_smoke
+          -B build/subproject-smoke
+          -DCNN_SOURCE_DIR=${{ github.workspace }}
+
+      - name: Build subproject smoke
+        run: cmake --build build/subproject-smoke --config Debug
+
+      - name: Test subproject smoke
+        run: ctest --test-dir build/subproject-smoke -C Debug --output-on-failure

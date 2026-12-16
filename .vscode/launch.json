@@ -1,0 +1,120 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "CNN · 训练与预测",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/ninja-debug/bin/cnn",
+      "args": [],
+      "stopAtEntry": true,
+      "cwd": "${workspaceFolder}",
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "windows": {
+        "program": "${workspaceFolder}/build/ninja-debug/bin/cnn.exe"
+      },
+      "osx": {
+        "MIMode": "lldb"
+      },
+      "preLaunchTask": "CMake: Build Ninja Debug"
+    },
+    {
+      "name": "CNN · 网络单元测试",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/ninja-debug/bin/cnn_network_tests",
+      "args": [],
+      "stopAtEntry": true,
+      "cwd": "${workspaceFolder}",
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "windows": {
+        "program": "${workspaceFolder}/build/ninja-debug/bin/cnn_network_tests.exe"
+      },
+      "osx": {
+        "MIMode": "lldb"
+      },
+      "preLaunchTask": "CMake: Build Ninja Debug"
+    },
+    {
+      "name": "CNN · 训练 MNIST 小样本",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/ninja-debug/bin/cnn",
+      "args": [
+        "train",
+        "-d",
+        "build/mnist",
+        "-n",
+        "1000",
+        "-e",
+        "2",
+        "-b",
+        "32",
+        "-o",
+        "build/debug-mnist.bin"
+      ],
+      "stopAtEntry": true,
+      "cwd": "${workspaceFolder}",
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "windows": {
+        "program": "${workspaceFolder}/build/ninja-debug/bin/cnn.exe"
+      },
+      "osx": {
+        "MIMode": "lldb"
+      },
+      "preLaunchTask": "CMake: Build Ninja Debug"
+    },
+    {
+      "name": "CNN · 预测手写数字",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/ninja-debug/bin/cnn",
+      "args": [
+        "predict",
+        "-m",
+        "models/mnist.bin",
+        "-i",
+        "build/mnist/digit-7.pgm",
+        "-v"
+      ],
+      "stopAtEntry": true,
+      "cwd": "${workspaceFolder}",
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "windows": {
+        "program": "${workspaceFolder}/build/ninja-debug/bin/cnn.exe"
+      },
+      "osx": {
+        "MIMode": "lldb"
+      },
+      "preLaunchTask": "CMake: Build Ninja Debug"
+    },
+    {
+      "name": "CNN · 评估 MNIST",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/ninja-debug/bin/cnn",
+      "args": [
+        "evaluate",
+        "-d",
+        "build/mnist",
+        "-m",
+        "models/mnist.bin"
+      ],
+      "stopAtEntry": true,
+      "cwd": "${workspaceFolder}",
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "windows": {
+        "program": "${workspaceFolder}/build/ninja-debug/bin/cnn.exe"
+      },
+      "osx": {
+        "MIMode": "lldb"
+      },
+      "preLaunchTask": "CMake: Build Ninja Debug"
+    }
+  ]
+}
