@@ -118,8 +118,14 @@ jobs:
             exit 1
           fi
           tag="${GITHUB_REF_NAME}"
+          notes_file="docs/releases/${tag}.md"
           if gh release view "$tag" >/dev/null 2>&1; then
             gh release upload "$tag" "${files[@]}" --clobber
+            if [ -f "$notes_file" ]; then
+              gh release edit "$tag" --notes-file "$notes_file"
+            fi
+          elif [ -f "$notes_file" ]; then
+            gh release create "$tag" "${files[@]}" --title "$tag" --notes-file "$notes_file"
           else
             gh release create "$tag" "${files[@]}" --title "$tag" --generate-notes
           fi
