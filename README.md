@@ -85,7 +85,7 @@ python3 scripts/download_mnist.py
 本地运行结果如下。第一行是单张图片的预测概率，第二行是整个测试集的准确率。
 
 ```text
-Prediction: 7  probability=0.999907
+Prediction: 7  probability=0.999828
 Test accuracy: 9741/10000 (97.41%)
 ```
 
@@ -219,7 +219,8 @@ GitHub Actions 配置见[构建与测试](.github/workflows/ci.yml)和[静态分
 | 核对梯度 | [test_cnn.c](tests/test_cnn.c) 的 `check_gradient` 最后一行断言 | `numerical`、`(original - updated) / 0.01` |
 
 按 **F9** 设置断点，**F5** 继续，**F10** 单步执行，**F11** 进入函数。
-准备好 `build/mnist/` 后还可调试小样本训练、单图预测和完整评估。
+先运行 `python3 scripts/download_mnist.py` 生成 `build/mnist/`（含 `digit-7.pgm`），
+随后还可调试小样本训练、单图预测和完整评估。
 小样本训练取前 1,000 张图，写入 `build/debug-mnist.bin`。预测与评估读取 `models/mnist.bin`。
 
 ## 文档与贡献
@@ -230,6 +231,7 @@ GitHub Actions 配置见[构建与测试](.github/workflows/ci.yml)和[静态分
 | 阅读源码 | [架构与数据流](docs/guides/architecture.md) · [C 接口与示例](docs/guides/api.md) |
 | 桌面界面与打包 | [Avalonia 示例与发布脚本](samples/README.md) |
 | 设计决策 | [ADR 索引](docs/adr/README.md) · [工具链策略](docs/adr/0001-c11-cmake-toolchain-policy.md) · [模型与工作区](docs/adr/0002-model-workspace.md) |
+| 发布说明 | [v0.1.0 发布说明](docs/releases/v0.1.0.md) |
 | 参与项目 | [编码规范](docs/guides/coding-style.md) · [贡献指南](CONTRIBUTING.md) · [安全策略](SECURITY.md) · [更新日志](CHANGELOG.md) |
 
 本项目采用 [MIT 许可证](LICENSE)。

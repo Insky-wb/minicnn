@@ -1,5 +1,6 @@
 #include "digits.h"
 
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -142,7 +143,38 @@ static int compare_boxes(const void *left, const void *right) {
     return (a->y0 > b->y0) - (a->y0 < b->y0);
 }
 
-// 按 MNIST 习惯把数字缩放到可用区域并居中，背景留零。
+// 按 MNIST 习惯把数字缩放到可用区域，并按像素重心居中，背景留零。
+// 仅按外框居中会让上重下轻的数字（如 7）偏离训练样本的重心分布。
+static double cell_value(const unsigned char *mask, int width, const digit_box_t *box, int dx,
+                         int dy, int new_w, int new_h) {
+    int box_w = box_width(box);
+    int box_h = box_height(box);
+    int sx0 = (dx * box_w) / new_w;
+    int sx1 = ((dx + 1) * box_w + new_w - 1) / new_w;
+    int sy0 = (dy * box_h) / new_h;
+    int sy1 = ((dy + 1) * box_h + new_h - 1) / new_h;
+    if (sx1 <= sx0)
+        sx1 = sx0 + 1;
+    if (sy1 <= sy0)
+        sy1 = sy0 + 1;
+    if (sx1 > box_w)
+        sx1 = box_w;
+    if (sy1 > box_h)
+        sy1 = box_h;
+
+    double sum = 0.0;
+    int count = 0;
+    for (int sy = sy0; sy < sy1; ++sy) {
+        const unsigned char *row = mask + (size_t)(box->y0 + sy) * (size_t)width;
+        for (int sx = sx0; sx < sx1; ++sx) {
+            if (row[box->x0 + sx] != 0)
+                sum += 1.0;
+            count++;
+        }
+    }
+    return sum / (double)count;
+}
+
 static void place_digit(const unsigned char *mask, int width, const digit_box_t *box, int side,
                         double *pixels) {
     int box_w = box_width(box);
@@ -162,35 +194,41 @@ static void place_digit(const unsigned char *mask, int width, const digit_box_t 
         new_w = usable;
     if (new_h > usable)
         new_h = usable;
+    memset(pixels, 0, (size_t)side * (size_t)side * sizeof *pixels);
+
+    // 缩放后的数字重心应落在画布中心，与 MNIST 的预处理方式一致。
+    double weight = 0.0;
+    double center_x = 0.0;
+    double center_y = 0.0;
+    for (int dy = 0; dy < new_h; ++dy) {
+        for (int dx = 0; dx < new_w; ++dx) {
+            double value = cell_value(mask, width, box, dx, dy, new_w, new_h);
+            weight += value;
+            center_x += dx * value;
+            center_y += dy * value;
+        }
+    }
+
     int offset_x = (side - new_w) / 2;
     int offset_y = (side - new_h) / 2;
+    if (weight > 0.0) {
+        double middle = (double)(side - 1) / 2.0;
+        offset_x = (int)lround(middle - center_x / weight);
+        offset_y = (int)lround(middle - center_y / weight);
+    }
+    if (offset_x < 0)
+        offset_x = 0;
+    if (offset_y < 0)
+        offset_y = 0;
+    if (offset_x > side - new_w)
+        offset_x = side - new_w;
+    if (offset_y > side - new_h)
+        offset_y = side - new_h;
 
-    memset(pixels, 0, (size_t)side * (size_t)side * sizeof *pixels);
     for (int dy = 0; dy < new_h; ++dy) {
-        int sy0 = (dy * box_h) / new_h;
-        int sy1 = ((dy + 1) * box_h + new_h - 1) / new_h;
-        if (sy1 <= sy0)
-            sy1 = sy0 + 1;
-        if (sy1 > box_h)
-            sy1 = box_h;
         for (int dx = 0; dx < new_w; ++dx) {
-            int sx0 = (dx * box_w) / new_w;
-            int sx1 = ((dx + 1) * box_w + new_w - 1) / new_w;
-            if (sx1 <= sx0)
-                sx1 = sx0 + 1;
-            if (sx1 > box_w)
-                sx1 = box_w;
-            double sum = 0.0;
-            int count = 0;
-            for (int sy = sy0; sy < sy1; ++sy) {
-                const unsigned char *row = mask + (size_t)(box->y0 + sy) * (size_t)width;
-                for (int sx = sx0; sx < sx1; ++sx) {
-                    if (row[box->x0 + sx] != 0)
-                        sum += 1.0;
-                    count++;
-                }
-            }
-            pixels[(offset_y + dy) * side + offset_x + dx] = sum / (double)count;
+            double value = cell_value(mask, width, box, dx, dy, new_w, new_h);
+            pixels[(offset_y + dy) * side + offset_x + dx] = value;
         }
     }
 }

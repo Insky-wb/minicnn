@@ -89,6 +89,33 @@ static void vertical_fragments_merge_into_one_digit(void) {
     release_digits(&digits);
 }
 
+static void places_digit_by_center_of_mass(void) {
+    unsigned char pixels[28 * 28];
+    gray_image image = {28, 28, pixels};
+    fill_image(&image, 255);
+    // 上横重、竖画轻的 7 形，外框已居中但像素重心偏上。
+    draw_rect(&image, 6, 4, 21, 6, 0);
+    draw_rect(&image, 16, 7, 18, 23, 0);
+
+    digit_set_t digits = {0};
+    TEST_ASSERT_EQUAL_INT(CNN_OK, extract_digits(&image, -1, CNN_MNIST_SIDE, &digits));
+    TEST_ASSERT_EQUAL_INT(1, digits.count);
+    const double *sample = digits.pixels;
+    double weight = 0.0;
+    double center_y = 0.0;
+    for (int y = 0; y < CNN_MNIST_SIDE; ++y) {
+        for (int x = 0; x < CNN_MNIST_SIDE; ++x) {
+            double value = sample[y * CNN_MNIST_SIDE + x];
+            weight += value;
+            center_y += y * value;
+        }
+    }
+    TEST_ASSERT_TRUE(weight > 0.0);
+    double middle_y = center_y / weight;
+    TEST_ASSERT_TRUE(middle_y > 12.0 && middle_y < 15.0);
+    release_digits(&digits);
+}
+
 static void rejects_invalid_arguments(void) {
     unsigned char pixels[4 * 4];
     gray_image image = {4, 4, pixels};
@@ -108,6 +135,7 @@ int main(void) {
     RUN_TEST(dark_background_detected_automatically);
     RUN_TEST(blank_images_have_no_digits);
     RUN_TEST(vertical_fragments_merge_into_one_digit);
+    RUN_TEST(places_digit_by_center_of_mass);
     RUN_TEST(rejects_invalid_arguments);
     return UNITY_END();
 }
