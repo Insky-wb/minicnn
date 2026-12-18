@@ -72,7 +72,7 @@ jobs:
 
       - name: Upload package artifact (Linux/macOS)
         if: runner.os != 'Windows'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: package-${{ runner.os }}
           path: dist/*.tar.gz
@@ -80,7 +80,7 @@ jobs:
 
       - name: Upload package artifact (Windows)
         if: runner.os == 'Windows'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: package-${{ runner.os }}
           path: dist/*.zip
